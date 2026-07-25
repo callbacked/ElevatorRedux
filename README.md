@@ -51,4 +51,7 @@ a break shows up at build time. on the v1.0.30 update it pinned the damage to on
 dotnet run --project tools/VerifyPatchTargets -c Release -- "src/ElevatorRedux/bin/Release/ElevatorRedux.dll" "<game>/Gamble With Your Friends_Data/Managed"
 ```
 
-third arg optionally takes a CaseOpening.dll to verify the compat shim too.
+third arg optionally takes a CaseOpening.dll to verify the compat shim too (the mod reaches into
+[caseopening](https://thunderstore.io/c/gamble-with-your-friends/p/Syd4r/CaseOpening/) by name at
+runtime to keep its per-machine render layers from clashing and to fix its end of round crash, so
+those reflection targets can't be typo checked any other way).
