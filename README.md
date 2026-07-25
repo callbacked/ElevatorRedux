@@ -86,7 +86,7 @@ afterwards i went back over it for code smells and tried to keep it idiomatic by
 c# isn't something i write professionally, if at all, but there are rules of thumb you can follow to
 keep code clean and maintainable regardless of the language.
 
-what it was genuinely good at was the grunt work of reading the decompiled game much faster than i
+what it was pretty good at was the grunt work of reading the decompiled game much faster than i
 could have, and the build time patch target verification came out of that same idea.
 
 just adding this with transparency in mind.
