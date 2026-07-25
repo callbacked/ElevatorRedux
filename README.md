@@ -55,3 +55,24 @@ third arg optionally takes a CaseOpening.dll to verify the compat shim too (the 
 [caseopening](https://thunderstore.io/c/gamble-with-your-friends/p/Syd4r/CaseOpening/) by name at
 runtime to keep its per-machine render layers from clashing and to fix its end of round crash, so
 those reflection targets can't be typo checked any other way).
+
+## testing
+
+ran it with friends over many sessions before publishing. the split floor stuff, items staying with
+whoever stayed behind, the day end trip back to the lobby and the go home limo all came out of
+things that actually went wrong while playing, not from guessing.
+
+## on the bugs this works around
+
+a couple of the fixes in here are for other people's code. the game has an inverted null check in
+`GameBase` that stops it ever repairing a missing `gameFeedbacks` reference, and caseopening hands
+out render layers without checking whether one is already taken. neither is a security issue, they
+are just bugs, and what this mod does about them is patch around them at runtime on your own
+machine. nothing here reaches outside the game, and none of it is meant as a dig at either author.
+if tenstack or syd4r want the details i am happy to hand them over, and if they fix it upstream
+these shims will quietly stop doing anything.
+
+## note
+
+i used opus 5.0 for a bunch of the grunt work, mostly reading through the game's assemblies and
+wiring up the build time patch target verification.
