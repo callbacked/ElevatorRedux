@@ -1,0 +1,9 @@
+{
+  "name": "ElevatorRedux",
+  "version_number": "1.0.1",
+  "website_url": "",
+  "description": "an elevator rework so you and your friends can split across floors and keep playing independently.",
+  "dependencies": [
+    "BepInEx-BepInExPack-5.4.2305"
+  ]
+}

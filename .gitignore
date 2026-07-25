@@ -1,0 +1,21 @@
+# build output
+bin/
+obj/
+dist/
+
+# IDE / editor
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# local tooling / notes
+tools/make-icon.ps1
+src/ElevatorRedux.DevKit/
+package-devkit/
+DESIGN.md
