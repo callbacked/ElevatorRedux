@@ -68,11 +68,14 @@ a couple of the fixes in here are for other people's code. the game has an inver
 `GameBase` that stops it ever repairing a missing `gameFeedbacks` reference, and caseopening hands
 out render layers without checking whether one is already taken. neither is a security issue, they
 are just bugs, and what this mod does about them is patch around them at runtime on your own
-machine. nothing here reaches outside the game, and none of it is meant as a dig at either author.
-if tenstack or syd4r want the details i am happy to hand them over, and if they fix it upstream
-these shims will quietly stop doing anything.
+machine.
+
+and i reckon since my friends and I were playing with a particular mod list in mind, patching it via this mod was the easiest way to get a session going without having to disable the other mods we wanted to run
 
 ## note
 
-i used opus 5.0 for a bunch of the grunt work, mostly reading through the game's assemblies and
-wiring up the build time patch target verification.
+opus 5 wrote most of the code here. i directed it, decided what was worth fixing and what to leave
+alone, reviewed what came back and played it with friends to find out what was actually broken. the
+thing it was genuinely good for was reading the decompiled game much faster than i would have, which
+is how the real reason the old mod kept falling over got found, and the build time patch target
+verification came out of the same idea.
