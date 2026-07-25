@@ -78,7 +78,7 @@ namespace ElevatorRedux.Net
                                  "Everyone in the lobby needs it. Set UnmoddedClients to " +
                                  "VanillaFallback to let them stay with the elevator behaving like " +
                                  "the base game instead.");
-                        (toKick ?? (toKick = new List<NetworkConnectionToClient>())).Add(conn);
+                        (toKick ??= new List<NetworkConnectionToClient>()).Add(conn);
                         break;
 
                     case ModConfig.UnmoddedClientPolicy.VanillaFallback:
@@ -143,7 +143,7 @@ namespace ElevatorRedux.Net
             List<int> gone = null;
             foreach (var id in FirstSeen.Keys)
             {
-                if (!live.ContainsKey(id)) (gone ?? (gone = new List<int>())).Add(id);
+                if (!live.ContainsKey(id)) (gone ??= new List<int>()).Add(id);
             }
 
             if (gone == null) return;
@@ -157,7 +157,7 @@ namespace ElevatorRedux.Net
             List<int> gone = null;
             foreach (var id in set)
             {
-                if (!live.ContainsKey(id)) (gone ?? (gone = new List<int>())).Add(id);
+                if (!live.ContainsKey(id)) (gone ??= new List<int>()).Add(id);
             }
 
             if (gone == null) return;

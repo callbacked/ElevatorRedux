@@ -120,7 +120,7 @@ namespace ElevatorRedux
             List<uint> stale = null;
             foreach (var key in FloorByNetId.Keys)
             {
-                if (!live.Contains(key)) (stale ?? (stale = new List<uint>())).Add(key);
+                if (!live.Contains(key)) (stale ??= new List<uint>()).Add(key);
             }
 
             if (stale == null) return;

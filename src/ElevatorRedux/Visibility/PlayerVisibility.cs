@@ -107,7 +107,7 @@ namespace ElevatorRedux.Visibility
             List<uint> gone = null;
             foreach (var key in map.Keys)
             {
-                if (!live.Contains(key)) (gone ?? (gone = new List<uint>())).Add(key);
+                if (!live.Contains(key)) (gone ??= new List<uint>()).Add(key);
             }
 
             if (gone == null) return;

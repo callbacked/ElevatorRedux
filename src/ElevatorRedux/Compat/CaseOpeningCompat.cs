@@ -100,8 +100,7 @@ namespace ElevatorRedux.Compat
                 List<int> previous = null;
                 foreach (var kvp in Owners)
                 {
-                    if (ReferenceEquals(kvp.Value, component))
-                        (previous ?? (previous = new List<int>())).Add(kvp.Key);
+                    if (ReferenceEquals(kvp.Value, component)) (previous ??= new List<int>()).Add(kvp.Key);
                 }
 
                 if (previous != null)
@@ -111,8 +110,10 @@ namespace ElevatorRedux.Compat
 
                 Owners[layer] = component;
             }
-            catch
+            catch (Exception e)
             {
+                // bookkeeping only, a miss just means the layer pool is less precise
+                Log.Debug($"CaseOpening layer bookkeeping failed: {e.Message}");
             }
         }
 
@@ -138,7 +139,7 @@ namespace ElevatorRedux.Compat
             List<int> dead = null;
             foreach (var kvp in Owners)
             {
-                if (kvp.Value == null) (dead ?? (dead = new List<int>())).Add(kvp.Key);
+                if (kvp.Value == null) (dead ??= new List<int>()).Add(kvp.Key);
             }
 
             if (dead == null) return;
