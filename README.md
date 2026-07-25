@@ -1,5 +1,7 @@
 # elevatorredux
 
+a mod for [gamble with your friends](https://store.steampowered.com/app/3892270/Gamble_With_Your_Friends/).
+
 made this because my friends and i kept wanting to gamble on different levels. the machines we
 wanted were never all on the same floor, so someone always got left out when the elevator moved.
 now the elevator goes with only some people aboard and whoever stays behind keeps playing on a
